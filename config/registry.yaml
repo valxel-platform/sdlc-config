@@ -1,0 +1,44 @@
+# Product registry for Vrixel's deployment of the agentic SDLC tool (private: vrixel-tools/sdlc-config).
+#
+# The tool does NOT carry product constitutions or product settings. Each product keeps a
+# governance repo in its own GitHub organization:
+#   product.yaml      repos, approvers, budget, thresholds, high-risk paths
+#   constitution.md   the product constitution
+#   context.md        product context pack for agents (optional)
+# The tool reads them at feature intake and pins the commit SHA for the feature's lifetime.
+#
+# Only what the platform must control stays here: where each governance repo is, the
+# product's data class (it decides which model providers may see its data), its API
+# workspace, and the limits a product may tighten but never loosen.
+
+governance:
+  source: github                   # this deployment reads each product's governance repo on GitHub
+  local_root: examples/governance  # <root>/<org>/<repo>/<path>
+  github_api: https://api.github.com
+
+platform:
+  org: vrixel-tools
+  repo: sdlc-governance
+  ref: main
+  constitution_path: platform/constitution.md
+  resources_path: platform/aws-resources.yaml   # AWS services products may use (VX-19)
+
+limits:
+  min_critic_threshold: 0.75       # products may raise it, not lower it
+  max_loops: 5                     # products may lower it, not raise it
+  max_budget_usd: 500              # per-feature budget ceiling
+  max_initiative_budget_usd: 5000  # ceiling on an initiative's envelope (all its features)
+  required_gates: [g1, g2, g3, g4, g5, g6]   # every gate needs named approvers (VX-1)
+
+# kind: product  owns its runtime (OpenChoreo project and environments) and deploys services.
+# kind: shared   ships versioned libraries and frameworks only; each consuming product runs
+#                them in its own runtime, so a shared lane owns no environments.
+# A shared lane serves regulated products, so its data class is phi: changes to it always go
+# through G5, and only providers approved for PHI see its code.
+products:
+  EMR: { kind: product, org: vrixel-emr,             repo: emr-governance, ref: main, data_class: phi,      workspace: wrkspc-emr }
+  AG:  { kind: product, org: vrixel-agtech,          repo: ag-governance, ref: main, data_class: general,  workspace: wrkspc-shared }
+  POS: { kind: product, org: vrixel-pos,             repo: pos-governance, ref: main, data_class: payments, workspace: wrkspc-shared }
+  MS:  { kind: product, org: vrixel-medspa,          repo: ms-governance, ref: main, data_class: phi,      workspace: wrkspc-medspa }
+  APX: { kind: product, org: vrixel-apx,             repo: apx-governance, ref: main, data_class: payments, workspace: wrkspc-apx }
+  SS:  { kind: shared,  org: vrixel-shared-services, repo: ss-governance, ref: main, data_class: phi,      workspace: wrkspc-shared-services }
