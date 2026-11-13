@@ -30,6 +30,18 @@ limits:
   max_initiative_budget_usd: 5000  # ceiling on an initiative's envelope (all its features)
   required_gates: [g1, g2, g3, g4, g5, g6]   # every gate needs named approvers (VX-1)
 
+# Product inception (valxel_sdlc.inception): who may start one, and the product council that
+# decides its two gates (the brief gate, then the product gate). Entries are GitHub logins or
+# org/team slugs; sign-in reads a person's teams from GitHub. To give someone access, add them to
+# the team on GitHub; no change here. Logins are for people outside a team.
+inception:
+  starters: [valxel-platform/product-council, vallab76]
+  council: [valxel-platform/product-council, vallab76]
+  budget_usd: 50        # what agents may spend writing one product's three documents
+  # Where a new product's architecture diagrams are published for the product gate (an existing
+  # product uses its own tools.diagrams). drawio: an editor link now, .drawio files at setup.
+  diagrams: { provider: drawio }
+
 # kind: product  owns its runtime (OpenChoreo project and environments) and deploys services.
 # kind: shared   ships versioned libraries and frameworks only; each consuming product runs
 #                them in its own runtime, so a shared lane owns no environments.
