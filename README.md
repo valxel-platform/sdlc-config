@@ -10,8 +10,11 @@ real ones. Changes are pull requests.
 | `config/models.yaml` | Which model each agent role uses, and the providers each data class may use |
 | `config/tools.yaml` | MCP servers (diagrams, work tracking) and the tools each data class may send content to |
 | `config/quality.yaml` | Test and security suites, and the floors per data class |
-| `config/repos.yaml` | The golden path for new repos: templates per role |
 | `config/knowledge.yaml` | Where agents find design knowledge |
+
+Only what this deployment changes lives here. Any other config file (the golden path in
+`repos.yaml`, the template contract, telemetry, plugins) comes from the tool's own `config/`, so
+it can't fall behind the tool. Add a file here only to override the tool's version of it.
 
 Product settings are not here: each product keeps them in its own `<product>-governance` repo, and
 the platform rules are in `valxel-platform/sdlc-governance`.
