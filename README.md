@@ -31,6 +31,16 @@ VALXEL_CONFIG_DIR=/path/to/sdlc-config/config
 GitHub token per org (`VALXEL_GITHUB_TOKEN__<ORG>`, or one `VALXEL_GITHUB_TOKEN`). For local work
 against the example tree, leave `VALXEL_CONFIG_DIR` unset.
 
+## How it reaches the tool
+
+On every merge to `main`, `publish.yml` builds this config into a signed image
+(`ghcr.io/valxel-platform/sdlc-config`, files at `/config`). platform-foundation pins it by digest in
+`gitops/clusters/tools/releases.yaml` (`sdlc_config_image`), and the tool's pods copy it into
+`VALXEL_CONFIG_DIR` before they start (the chart's `configImage`). The tool proposes the pin's move
+as a release pull request; the release is rehearsed, and when it changes what steers the models
+(`models.yaml`, the rubrics, the plugin pin...) its evals run before a person merges it
+(agentic-sdlc `valxel_sdlc.release_evals`). Nothing here runs until that pull request merges.
+
 ## No secrets
 
 Tokens, keys and webhook secrets never go in this repo. They stay in environment variables or the
