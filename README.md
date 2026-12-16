@@ -9,15 +9,18 @@ the private registry, [sdlc-register](https://github.com/valxel-platform/sdlc-re
 
 | File | What it sets |
 | --- | --- |
-| `config/registry.yaml` | Every product and shared lane: its GitHub org, governance repo, data class and API workspace; platform limits; where the platform constitution lives |
-| `config/models.yaml` | Which model each agent role uses, and the providers each data class may use |
-| `config/tools.yaml` | MCP servers (diagrams, work tracking) and the tools each data class may send content to |
-| `config/quality.yaml` | Test and security suites, and the floors per data class |
+| `config/personas/*.md` | Who each agent role is: its instructions. The rules every role must follow (untrusted text, the turn budget) are added by the tool's code, not here |
+| `config/models.yaml` | Which model each agent role uses, its caps, fallbacks and second opinions, and the providers each data class may use |
+| `config/inception.yaml` | Product inception: its documents, rubrics and diagrams |
+| `config/plugins.yaml` | The agents' plugin and skill pins |
 | `config/knowledge.yaml` | Where agents find design knowledge |
+| `config/tools.yaml` | MCP servers (diagrams, work tracking, metrics) and the tools each data class may send content to |
+| `config/evals.yaml` | What triggers the release evals, the bar, and the cases per phase |
 
-Only what this deployment changes lives here. Any other config file (the golden path in
-`repos.yaml`, the template contract, telemetry, plugins) comes from the tool's own `config/`, so
-it can't fall behind the tool. Add a file here only to override the tool's version of it.
+This is the only copy of these files. The tool pins this repo (its `sdlc-config` submodule) for its
+tests and as its image's default, and production runs the config image pinned in platform-foundation's
+`releases.yaml`. The tool's other config (the golden path in `repos.yaml`, the template contract,
+quality suites, egress, and files checked against its code) stays in the tool's own `config/`.
 
 Product settings are not here: each product keeps them in its own `<product>-governance` repo, and
 the platform rules are in `valxel-platform/sdlc-governance`.
@@ -30,9 +33,9 @@ Check this repo out next to the tool and point the tool at it:
 VALXEL_CONFIG_DIR=/path/to/sdlc-config/config
 ```
 
-`registry.yaml` reads governance from GitHub (`governance.source: github`), so the tool needs a
-GitHub token per org (`VALXEL_GITHUB_TOKEN__<ORG>`, or one `VALXEL_GITHUB_TOKEN`). For local work
-against the example tree, leave `VALXEL_CONFIG_DIR` unset.
+Which products exist comes from a registry of the deployment's own (`VALXEL_REGISTRY_FILE`;
+Valxel's is the private sdlc-register). Without one, the tool uses its example registry and the
+example governance tree.
 
 ## How it reaches the tool
 
