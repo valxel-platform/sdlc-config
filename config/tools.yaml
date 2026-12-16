@@ -34,7 +34,13 @@ servers:
       client_id_env: VALXEL_OPENCHOREO_CLIENT_ID       # default service_mcp_client
       client_secret_env: VALXEL_OPENCHOREO_CLIENT_SECRET
       scope_env: VALXEL_OPENCHOREO_SCOPE               # optional
+      resource_env: VALXEL_OPENCHOREO_RESOURCE         # optional, the token's audience (RFC 8707)
+      git_secret_ref_env: VALXEL_OPENCHOREO_GIT_SECRET_REF  # optional, SecretReference for private repos
       console_url_env: VALXEL_OPENCHOREO_CONSOLE_URL   # optional, links runs to the console
+      # The observability plane's own MCP server (OpenChoreo 1.3: openchoreo-observer), for a
+      # component's logs and metrics in an incident; same credentials. Optional: without it, triage
+      # works from the alerts alone.
+      observer_url_env: VALXEL_OPENCHOREO_OBSERVER_MCP_URL
       namespace: default                               # products may set runtime.namespace
 
 providers:
@@ -51,11 +57,21 @@ providers:
     flipt: { token_env_prefix: VALXEL_FLIPT_TOKEN_ }
   change_management:
     servicenow: { auth_env_prefix: VALXEL_SERVICENOW_AUTH_ }   # the organization's own ServiceNow
+  # Where goal metrics are read (valxel_sdlc.outcomes). Queries run read-only and return one
+  # aggregate; manual entry needs no provider. sql and prometheus are the product's own (its read
+  # replica, the Prometheus behind its OpenTelemetry collector); PostHog is optional, for teams
+  # that already use it.
+  metrics:
+    sql: { secret_env_prefix: VALXEL_METRICS_DSN_ }
+    prometheus: { secret_env_prefix: VALXEL_PROMETHEUS_TOKEN_ }
+    posthog: { secret_env_prefix: VALXEL_POSTHOG_KEY_ }
 
 # Which providers may receive content from a lane of each data class. Agents never put PHI or
 # card data in diagrams or tickets, but design detail of regulated systems still leaves the
 # platform, so add a SaaS provider here only once a vendor agreement (BAA, DPA) covers it.
 data_classes:
-  general: [lucid, drawio, jira, openproject, flipt, servicenow]
-  phi: [drawio, openproject, flipt, servicenow]          # Flipt is self-hosted in the product's runtime;
-  payments: [drawio, openproject, flipt, servicenow]     # change receipts carry no patient or card data
+  general: [lucid, drawio, jira, openproject, flipt, servicenow, sql, prometheus, posthog]
+  phi: [drawio, openproject, flipt, servicenow, sql, prometheus]          # Flipt is self-hosted in the product's
+  payments: [drawio, openproject, flipt, servicenow, sql, prometheus]     # runtime; change receipts carry no
+                                                                          # patient or card data; metric sources
+                                                                          # return aggregates only
