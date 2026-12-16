@@ -1,8 +1,11 @@
 # SDLC config
 
 Valxel's deployment settings for the agentic SDLC tool ([valxel-platform/agentic-sdlc](https://github.com/valxel-platform/agentic-sdlc)).
-The tool's own repo is public and ships fictional example products; this private repo holds the
-real ones. Changes are pull requests.
+Public and fair source, like the tool ([LICENSE](LICENSE), BSL 1.1). What steers the tool's agents
+lives here and only here (ADR 0018): a change is a pull request, published as a signed config image
+and rolled out as a release, evaluated before production. Which products exist is not here: that's
+the private registry, [sdlc-register](https://github.com/valxel-platform/sdlc-register)
+(`config/registry.yaml` stays until the tool reads the registry repo, T-211).
 
 | File | What it sets |
 | --- | --- |

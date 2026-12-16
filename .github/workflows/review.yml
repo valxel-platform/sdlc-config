@@ -2,6 +2,8 @@
 # .github/workflows/independent-review.yml; T-139). Runs from the base branch, so a pull request
 # can't change the review it gets. Pinned: Renovate proposes newer versions.
 # Off until the INDEPENDENT_REVIEW variable (the org's or this repo's) is `on`: skipped, not failed.
+# The repo is public: only pull requests from the org's members and collaborators are reviewed, so a
+# fork's pull request never spends the model key.
 name: review
 on:
   pull_request_target:
@@ -12,7 +14,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   independent:
-    if: ${{ vars.INDEPENDENT_REVIEW == 'on' }}
+    if: >-
+      ${{ vars.INDEPENDENT_REVIEW == 'on' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
     uses: valxel-platform/agentic-sdlc/.github/workflows/independent-review.yml@b2e10f700528680bf835eaf29e0ff84ff7a71042
     permissions:
       contents: read
