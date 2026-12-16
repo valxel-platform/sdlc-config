@@ -19,6 +19,7 @@ triggers:
   - package:inception/**/*.py
   - package:roadmap/**/*.py
   - package:evaluators/**/*.py
+  - package:ops/incident.py   # triage's prompt (triage_prompt) and its checks
   - package:gateway/prompt.py
   - package:intake.py
   - package:research.py
