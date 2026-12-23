@@ -80,6 +80,19 @@ context_caps:
   L5: 25000     # what this task needs from the feature (PLAN, HLD, UX, filtered to the task)
   reserve: 64000
 
+# Room past those caps for the roles it names, for the product's record and context (the tool's ADR 0019;
+# docs/product-teams.md has a worked example). Tokens: `l4` is all of L4, `knowledge` the record's part. The
+# model's window less `reserve`, and `cost_share` of what a session may spend, hold it too. A role whose
+# model, or a fallback's, has no window or no price here keeps the fixed caps. Needs knowledge.yaml's
+# `selector: on`. Turn on in a pull request of its own.
+adaptive_context:
+  enabled: false
+  cost_share: 0.05
+  roles:
+    architect: { l4: 30000, knowledge: 20000 }
+    coder:     { l4: 16000, knowledge: 9000 }
+    reviewer:  { l4: 16000, knowledge: 9000 }
+
 # USD per million tokens (input, output, cached input) for models the tool has no built-in price
 # for. A role whose model has no price can't run in live mode, so budgets hold whichever vendor
 # does the work. Fill in OpenAI's current prices to turn on coder_codex and reviewer_second.
