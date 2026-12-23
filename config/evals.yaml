@@ -27,6 +27,7 @@ triggers:
   - package:injection.py
   - package:constitution.py
   - package:context.py
+  - package:context_budget.py   # how much of the record each role is given
   - root:evals/cases/*.jsonl
 
 # The bar. A release passes when every floor is met and nothing regressed against the running release
