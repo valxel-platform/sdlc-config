@@ -22,3 +22,6 @@ settings:
   design_dir: design
   openapi_paths: [api/openapi.yaml, openapi.yaml, src/main/resources/openapi.yaml]
   max_chars: 12000          # cap on the prompt section; decisions and contracts come first
+  # Give each agent the records its task needs instead of the first max_chars of all of them (the tool's
+  # ADR 0019). Turn on in a pull request of its own, once the knowledge evals pass with it.
+  selector: off

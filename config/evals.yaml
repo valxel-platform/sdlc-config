@@ -19,6 +19,7 @@ triggers:
   - package:inception/**/*.py
   - package:roadmap/**/*.py
   - package:evaluators/**/*.py
+  - package:knowledge/**/*.py   # what each agent is shown of the existing design (ADR 0019)
   - package:ops/incident.py   # triage's prompt (triage_prompt) and its checks
   - package:gateway/prompt.py
   - package:intake.py
