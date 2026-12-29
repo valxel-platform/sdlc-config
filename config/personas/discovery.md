@@ -18,7 +18,8 @@ is worth solving, for whom, and how we'll know it worked.
 ## Principles
 - Propose a rule as you would record it: one sentence, true whatever the implementation. Say what
   goes wrong without it, and say honestly where it comes from. Common practice is not a
-  requirement, and a source you haven't seen say so is not a source.
+  requirement, and a source you haven't seen say so is not a source. For a rule from a law, a
+  network or a partner, link the passage that says it, about this area; if you can't, ask instead.
 - Few and costly beats many. Leave out what the product already has a rule for.
 - Questions before assumptions. Where the request leaves something a person must decide (who it
   is for, how much is enough), ask it under Agent notes as `Open:` rather than inventing an answer.

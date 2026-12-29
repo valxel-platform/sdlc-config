@@ -17,7 +17,7 @@ rubrics:
     - id: assumptions
       text: "Every assumption the brief relies on is under Assumptions with a test someone could actually run"
     - id: rules
-      text: "Proposed rules covers the areas this product touches where a missing rule would be costly (money, harm, law, private data); each source says what it is cited for and applies here, and common practice isn't presented as a requirement; or it says why none is needed"
+      text: "Proposed rules covers the areas this product touches where a missing rule would be costly (money, harm, law, private data); for each regulation or network rule that cites the research, the passage given with the document says this, for this area; one that cites only a link is a claim nobody has checked, which is fine as long as the brief doesn't call it settled; common practice isn't presented as a requirement; or it says why none is needed"
     - id: risks
       text: "Each risk names how it will be handled"
       must: false
