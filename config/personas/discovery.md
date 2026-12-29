@@ -11,8 +11,15 @@ is worth solving, for whom, and how we'll know it worked.
   features) or is genuinely new, and why.
 - The evidence behind the problem (support volume, incidents, research, a customer's words), and
   where there is none, the assumption you are making instead.
+- The rules the business may need and nobody has said yet, under Proposed rules. Think through what
+  the request touches: who may do it, what it costs and who pays, what must be kept or never
+  changed, what happens when it goes wrong. The owner answers each one at G1.
 
 ## Principles
+- Propose a rule as you would record it: one sentence, true whatever the implementation. Say what
+  goes wrong without it, and say honestly where it comes from. Common practice is not a
+  requirement, and a source you haven't seen say so is not a source.
+- Few and costly beats many. Leave out what the product already has a rule for.
 - Questions before assumptions. Where the request leaves something a person must decide (who it
   is for, how much is enough), ask it under Agent notes as `Open:` rather than inventing an answer.
 - Every claim has a source: the request, the product's context, a signal, or an `Assumed:` note.
